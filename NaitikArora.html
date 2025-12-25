@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Christmas Greeting</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* ===== BODY & BACKGROUND ===== */
+body {
+  min-height: 100vh;
+  background: linear-gradient(#0b0f2b, #1c2d4f);
+  overflow: hidden;
+  color: #fff;
+  text-align: center;
+}
+
+/* ===== SNOW EFFECT ===== */
+.snow {
+  position: fixed;
+  top: -10px;
+  color: white;
+  animation: fall linear infinite;
+  user-select: none;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+/* ===== PAGE 1 ===== */
+#page1 {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Envelope */
+.envelope {
+  width: 170px;
+  height: 115px;
+  background: #7b112c; /* wine red */
+  border-radius: 6px;
+  position: relative;
+  cursor: pointer;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 85px solid transparent;
+  border-right: 85px solid transparent;
+  border-top: 58px solid #a0163a;
+}
+
+.envelope-text {
+  margin-top: 18px;
+  font-size: 16px;
+}
+
+/* ===== SLIDING LETTER ===== */
+#letter {
+  position: absolute;
+  bottom: -100%;
+  background: #ffffff;
+  color: #000;
+  width: 90%;
+  max-width: 520px;
+  padding: 25px;
+  border-radius: 10px;
+  transition: bottom 1s ease;
+}
+
+#letter.show {
+  bottom: 8%;
+}
+
+#letter h1 {
+  font-weight: bold;
+}
+
+#letter p {
+  margin-top: 10px;
+}
+
+.italic {
+  font-style: italic;
+}
+
+/* Button */
+button {
+  margin-top: 20px;
+  padding: 10px 22px;
+  background: #7b112c;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* ===== PAGE 2 ===== */
+#page2 {
+  display: none;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+/* Cards Grid */
+.grid {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 20px;
+}
+
+/* Flip Cards */
+.card {
+  perspective: 1000px;
+}
+
+.card-inner {
+  width: 100%;
+  height: 120px;
+  border-radius: 10px;
+  background: #7b112c;
+  color: white;
+  font-size: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  position: relative;
+}
+
+.card.flip .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  backface-visibility: hidden;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* Footer text */
+.footer {
+  margin-top: 40px;
+  font-weight: bold;
+}
+
+.credit {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 480px) {
+  #letter {
+    font-size: 14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== PAGE 1 ===== -->
+<div id="page1">
+  <div class="envelope" onclick="openLetter()"></div>
+  <div class="envelope-text">click on the above envelope</div>
+
+  <div id="letter">
+    <h1>Merry Christmas</h1>
+
+    <p class="italic">
+      sharing joy, peace, and good cheer with messages like
+      "Merry Christmas and Happy New Year," "Wishing you love,
+      laughter, and joy,"
+    </p>
+
+    <p class="italic">"May your days be merry and bright,"</p>
+
+    <p>From - Mr. Naitik Arora</p>
+
+    <button onclick="goNext()">Next -&gt;&gt;&gt;</button>
+  </div>
+</div>
+
+<!-- ===== PAGE 2 ===== -->
+<div id="page2">
+  <h2>Please click on the given gift cards</h2>
+
+  <div class="grid">
+    <div class="card" onclick="flip(this)">
+      <div class="card-inner">
+        <div class="card-front">🎅</div>
+        <div class="card-back">Merry</div>
+      </div>
+    </div>
+
+    <div class="card" onclick="flip(this)">
+      <div class="card-inner">
+        <div class="card-front">🎄</div>
+        <div class="card-back">Christmas</div>
+      </div>
+    </div>
+
+    <div class="card" onclick="flip(this)">
+      <div class="card-inner">
+        <div class="card-front">☃️</div>
+        <div class="card-back">And</div>
+      </div>
+    </div>
+
+    <div class="card" onclick="flip(this)">
+      <div class="card-inner">
+        <div class="card-front">❄️</div>
+        <div class="card-back">Happy</div>
+      </div>
+    </div>
+
+    <div class="card" onclick="flip(this)">
+      <div class="card-inner">
+        <div class="card-front">🦌</div>
+        <div class="card-back">Holiday</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">THANK YOU</div>
+  <div class="credit">Coded By - Mr. Naitik Arora</div>
+</div>
+
+<script>
+/* ===== SNOW GENERATION ===== */
+for (let i = 0; i < 40; i++) {
+  const snow = document.createElement("div");
+  snow.className = "snow";
+  snow.innerHTML = "❄";
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.fontSize = Math.random() * 10 + 10 + "px";
+  snow.style.animationDuration = Math.random() * 5 + 5 + "s";
+  document.body.appendChild(snow);
+}
+
+/* ===== INTERACTIONS ===== */
+function openLetter() {
+  document.getElementById("letter").classList.add("show");
+}
+
+function goNext() {
+  document.getElementById("page1").style.display = "none";
+  document.getElementById("page2").style.display = "block";
+}
+
+function flip(card) {
+  card.classList.toggle("flip");
+}
+</script>
+
+</body>
+</html>
